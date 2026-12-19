@@ -56,6 +56,8 @@
   .seg-l { font-size: 12px; color: var(--muted); padding: 0 6px 0 4px; }
   .seg button { border: none; background: transparent; padding: 5px 14px; border-radius: 6px; font-weight: 600; color: var(--muted); }
   .seg button[aria-checked="true"] { background: #fff; color: var(--accent); box-shadow: 0 1px 2px rgba(16,24,40,.12); }
+  .site-foot { text-align: center; color: var(--muted); font-size: 12px; padding: 0 24px 28px; }
+  .site-foot a { color: inherit; }
   .print-only { display: none; }
   @media (max-width: 860px) { .results { grid-template-columns: 1fr; } }
   @media print {
@@ -68,6 +70,8 @@
     th, td { padding: 3px 8px; }
     main { gap: 10px; }
     @page { size: A4; margin: 14mm; }
+    .site-foot { position: fixed; bottom: 0; left: 0; right: 0; padding: 0; font-size: 10px; }
+    .site-foot a { text-decoration: none; }
     .results { grid-template-columns: 1fr; gap: 10px; }
     .results .chart { order: -1; }
     .chart svg { width: 90%; margin: 0 auto; }
@@ -161,6 +165,7 @@
     </div>
   </section>
 </main>
+<footer class="site-foot">Mahmut Murat OKAN | <a href="https://turuncukedi.github.io/mmpi" target="_blank" rel="noopener">turuncukedi.github.io/mmpi</a></footer>
 
 <script>
 // MMPI puanlama motoru. Veriler: Arda Tuna MMPI Değerlendirme Programı v2.0.2 (Savaşır 1981).
@@ -553,6 +558,7 @@ if (typeof module !== 'undefined') module.exports = MMPI;
       var note = document.getElementById('warnings').textContent;
       if (note) text(note, M, y, 8.5, { color: '#667085' });
 
+      text('Mahmut Murat OKAN | turuncukedi.github.io/mmpi', PW / 2, PH - 22, 8, { color: '#667085', align: 'center' });
       var b64 = cv.toDataURL('image/jpeg', 0.92).split(',')[1], bin = atob(b64), bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       var blob = pdfFromJpeg(bytes, cv.width, cv.height);
